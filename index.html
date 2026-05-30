@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta property="og:url" content="https://operacion-espejo-paraguay.github.io/informe-01/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operación Espejo">
+<meta property="og:description" content="Cada gesto paraguayo tiene su imagen especular en un beneficio recibido. La cronología de un alineamiento que nadie negoció oficialmente.">
+<meta property="og:image" content="https://operacion-espejo-paraguay.github.io/informe-01/portada-operacion-espejo-nmd.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operación Espejo">
+<meta name="twitter:description" content="Cada gesto paraguayo tiene su imagen especular en un beneficio recibido. La cronología de un alineamiento que nadie negoció oficialmente.">
+<meta name="twitter:image" content="https://operacion-espejo-paraguay.github.io/informe-01/portada-operacion-espejo-nmd.jpg">
+<title>Operación Espejo</title>
+<style>
+  @import url('https://fonts.cdnfonts.com/css/playfair-display');
+  @import url('https://fonts.cdnfonts.com/css/libre-baskerville');
+  @import url('https://fonts.cdnfonts.com/css/ibm-plex-mono');
+</style><style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --paper-dark: #ede8db;
+    --red: #c0392b;
+    --red-dim: #8c2a1f;
+    --blue: #1a3a5c;
+    --blue-mid: #2e6da4;
+    --green: #1a4a32;
+    --green-mid: #2e7d52;
+    --gray: #6b6456;
+    --gray-light: #b5afa3;
+    --border: rgba(14,14,14,0.15);
+    --rule: rgba(14,14,14,0.08);
+    /* ─── IDENTIDAD CROMÁTICA — NO MODIFICAR ───────────────────
+       EEUU:               --col-us      #1a56a0
+       Israel / ONU:       --col-il      #1a7a4a
+       Cartes / Paraguay:  --col-py      #b83020
+       Hito convergencia:  --col-neutral #7a6a30
+       ─────────────────────────────────────────────────────────── */
+    --col-us: #1a56a0;
+    --col-il: #1a7a4a;
+    --col-py: #b83020;
+    --col-neutral: #7a6a30;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 3px double var(--ink);
+    padding: 2rem 0 1.2rem;
+    text-align: center;
+    position: relative;
+    background: var(--paper);
+  }
+
+  .eyebrow-pub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .header-sub {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 560px;
+    margin: 0.6rem auto 0;
+    line-height: 1.5;
+  }
+
+  .header-meta {
+    margin-top: 1.2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--gray-light);
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* LEGEND */
+.legend {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 10;
+}
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* YEAR DIVIDER */
+  .year-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 0;
+    padding: 0.6rem 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .year-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+
+  .year-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TIMELINE SPINE */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.55rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  /* EVENT CARD */
+  .event {
+    position: relative;
+    margin-bottom: 0.2rem;
+    padding: 1.1rem 0 1.1rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    animation: fadein 0.4s ease both;
+  }
+
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Dot on spine */
+  .event::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 1.55rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--dot-color, var(--gray));
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--dot-color, var(--gray));
+    transition: transform 0.2s;
+  }
+
+  .event.key-event::before {
+    width: 14px;
+    height: 14px;
+    left: -2.2rem;
+    top: 1.4rem;
+    box-shadow: 0 0 0 2px var(--dot-color, var(--gray)), 0 0 0 4px var(--paper), 0 0 0 5px var(--dot-color, var(--gray));
+  }
+
+  .event:hover::before {
+    transform: scale(1.3);
+  }
+
+  /* Actor badge */
+  .actor-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .badge-us   { background: rgba(26,58,92,0.1);  color: var(--col-us); }
+  .badge-il   { background: rgba(26,74,50,0.1);  color: var(--col-il); }
+  .badge-py   { background: rgba(122,35,22,0.1); color: var(--col-py); }
+  .badge-dual { background: rgba(14,14,14,0.07); color: var(--col-neutral); }
+
+  .event-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gray-light);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .event-body {
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .event-body strong {
+    color: var(--ink);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  /* SOURCE BUTTON */
+  .source-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    transition: all 0.15s;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .source-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+    background: rgba(14,14,14,0.04);
+  }
+
+  .source-btn svg {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+  }
+
+  /* KEY EVENT highlight */
+  .event.key-event {
+    background: rgba(14,14,14,0.025);
+    border-left: 2px solid var(--dot-color, var(--gray));
+    padding-left: 1.2rem;
+    margin-left: -0.2rem;
+  }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    margin: 3rem 0 2rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    background: rgba(14,14,14,0.02);
+  }
+
+  .footer-note p {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  .footer-note p + p {
+    margin-top: 0.6rem;
+  }
+
+  footer {
+    border-top: 3px double var(--ink);
+    padding: 1rem 0;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin-top: 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="eyebrow-pub">Investigación · Paraguay · 2018–2026</span>
+    <h1>Operación<br><em>Espejo</em></h1>
+    <p class="header-sub">Cada gesto paraguayo tiene su imagen especular en un beneficio recibido. La cronología de un alineamiento que nadie negoció oficialmente.</p>
+    <div class="header-meta">
+      <span>Paraguay · EEUU · Israel</span>
+      <span>Mayo 2026</span>
+      <span>19 nodos · 8 años</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="legend" data-locked="color-identity">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--col-us)"></div>
+      <span>EEUU</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--col-il)"></div>
+      <span>Israel / ONU</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--col-py)"></div>
+      <span>Cartes / Paraguay</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--col-neutral); box-shadow: 0 0 0 2px var(--col-neutral), 0 0 0 4px var(--paper), 0 0 0 5px var(--col-neutral)"></div>
+      <span>Hito de convergencia</span>
+    </div>
+  </div>
+
+  <!-- ─── 2018 ─── -->
+  <div class="year-divider">
+    <span class="year-label">2018</span>
+    <div class="year-rule"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event" style="--dot-color: var(--col-py)">
+      <span class="event-date">Mayo 2018</span>
+      <div class="actor-badge badge-py">Cartes · Israel</div>
+      <div class="event-title">Cartes traslada la embajada a Jerusalén — primera vez</div>
+      <div class="event-body">Tercer país en hacerlo, tras EEUU y Guatemala. Gesto de afinidad con Netanyahu en la etapa final de su presidencia. La decisión es polémica internacionalmente: viola el consenso de la ONU sobre el estatus de Jerusalén.</div>
+      <a class="source-btn" href="https://www.diariodeleon.es/internacional/180521/1485125/paraguay-inaugura-embajada-jerusalen.html" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Diario de León · May 2018
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-neutral)">
+      <span class="event-date">Agosto 2018</span>
+      <div class="actor-badge badge-dual">Paraguay</div>
+      <div class="event-title">Abdo Benítez revierte el traslado</div>
+      <div class="event-body">La embajada vuelve a Tel Aviv. Israel cierra su representación en Asunción como represalia. La relación bilateral queda en pausa.</div>
+      <a class="source-btn" href="https://es-us.noticias.yahoo.com/pe%C3%B1a-anticipa-apertura-embajada-paraguaya-190440912.html" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        EFE / Yahoo Noticias
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ─── 2022 ─── -->
+  <div class="year-divider">
+    <span class="year-label">2022</span>
+    <div class="year-rule"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event" style="--dot-color: var(--col-us)">
+      <span class="event-date">Julio 2022</span>
+      <div class="actor-badge badge-us">EEUU · Dep. de Estado</div>
+      <div class="event-title">Cartes designado "significativamente corrupto"</div>
+      <div class="event-body">El Departamento de Estado revoca su visa. Acusaciones de sobornos a legisladores colorados antes, durante y después de su presidencia, y obstrucción a investigaciones de crimen transnacional.</div>
+      <a class="source-btn" href="https://www.ultimahora.com/cartes-es-declarado-eeuu-significativamente-corrupto-n3013935" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Última Hora · Jul 2022
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ─── 2023 ─── -->
+  <div class="year-divider">
+    <span class="year-label">2023</span>
+    <div class="year-rule"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event" style="--dot-color: var(--col-us)">
+      <span class="event-date">Enero 2023</span>
+      <div class="actor-badge badge-us">EEUU · OFAC</div>
+      <div class="event-title">OFAC sanciona firmas del Grupo Cartes</div>
+      <div class="event-body">Tabesa, Frigorífico Chajhá y otras empresas bloqueadas. Al asumir Peña, reclama que el Departamento de Estado acelere la salida del embajador Marc Ostfield, quien había ratificado las sanciones.</div>
+      <a class="source-btn" href="https://spanish.news-pravda.com/spain/2025/10/08/594332.html" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        News Pravda ES
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-py)">
+      <span class="event-date">Agosto 2023</span>
+      <div class="actor-badge badge-py">Paraguay</div>
+      <div class="event-title">Asume Santiago Peña, protegido político de Cartes</div>
+      <div class="event-body">El alineamiento con Israel y EEUU se retoma de inmediato. La relación bilateral, congelada durante Abdo Benítez, vuelve a calentarse en semanas.</div>
+      <a class="source-btn" href="https://www.lapoliticaonline.com/paraguay/politica-py/paraguay-vota-en-contra-de-un-alto-el-fuego-en-gaza-y-busca-convertirse-en-el-principal-aliado-de-israel-en-sudamerica/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        La Política Online
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-il)">
+      <span class="event-date">Octubre 2023</span>
+      <div class="actor-badge badge-il">Israel · ONU</div>
+      <div class="event-title">Peña se reúne con Netanyahu en la ONU, Nueva York</div>
+      <div class="event-body">Anuncia el traslado de la embajada a Jerusalén. Netanyahu anuncia <strong>de inmediato</strong> la reapertura de la embajada israelí en Asunción. El intercambio de gestos es explícito e instantáneo.</div>
+      <a class="source-btn" href="https://www.infobae.com/america/america-latina/2023/09/19/paraguay-trasladara-su-embajada-a-jerusalen-e-israel-anuncio-la-reapertura-de-la-representacion-diplomatica-en-asuncion/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Infobae · Sep 2023
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-il)">
+      <span class="event-date">Oct–Nov 2023</span>
+      <div class="actor-badge badge-il">Israel · ONU</div>
+      <div class="event-title">Votos sistemáticos pro-Israel en la ONU</div>
+      <div class="event-body">Paraguay vota contra una resolución de ingreso de ayuda humanitaria a Gaza. Peña: <strong>"Aunque seamos el único voto, los seguiremos apoyando."</strong></div>
+      <a class="source-btn" href="https://www.lapoliticaonline.com/paraguay/politica-py/paraguay-vota-en-contra-de-un-alto-el-fuego-en-gaza-y-busca-convertirse-en-el-principal-aliado-de-israel-en-sudamerica/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        La Política Online
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ─── 2024 ─── -->
+  <div class="year-divider">
+    <span class="year-label">2024</span>
+    <div class="year-rule"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event key-event" style="--dot-color: var(--col-us)">
+      <span class="event-date">Febrero 2024</span>
+      <div class="actor-badge badge-us">EEUU · Senado</div>
+      <div class="event-title">Rubio visita Asunción — primer senador en 40 años</div>
+      <div class="event-body">Señala que las sanciones a Paraguay eran <strong>"un problema"</strong> de la administración Biden. Declara que los embajadores demócratas <strong>"intimidaban a líderes de maneras contrarias a los intereses nacionales"</strong>. Elogia a Peña ante la prensa paraguaya. Meses después será nominado Secretario de Estado.</div>
+      <a class="source-btn" href="https://www.abc.com.py/politica/2024/11/14/lo-que-decia-el-nuevo-secretario-de-estado-de-eeuu-sobre-paraguay-y-las-sanciones/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        ABC Color · Nov 2024
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-il)">
+      <span class="event-date">Mayo 2024</span>
+      <div class="actor-badge badge-il">ONU · Israel</div>
+      <div class="event-title">Paraguay se abstiene en membresía de Palestina en la ONU</div>
+      <div class="event-body">Única abstención latinoamericana. Peña había ordenado meses atrás votar en contra de resoluciones sobre ayuda humanitaria y alto el fuego en Gaza.</div>
+      <a class="source-btn" href="https://www.lapoliticaonline.com/paraguay/politica-py/289673/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        La Política Online · May 2024
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-il)">
+      <span class="event-date">Diciembre 2024</span>
+      <div class="actor-badge badge-il">Paraguay · Israel</div>
+      <div class="event-title">Peña inaugura la embajada en Jerusalén junto a Netanyahu</div>
+      <div class="event-body">El día anterior, Paraguay vota contra dos resoluciones ONU: alto el fuego y ayuda humanitaria a Gaza. <strong>Voto + inauguración en 48 horas.</strong> Paraguay se convierte en el primer país en hacer el movimiento desde el 7 de octubre de 2023.</div>
+      <a class="source-btn" href="https://www.abc.com.py/politica/2024/12/12/pena-y-netanyahu-inauguran-embajada-de-paraguay-en-jerusalen/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        ABC Color · Dic 2024
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ─── 2025 ─── -->
+  <div class="year-divider">
+    <span class="year-label">2025</span>
+    <div class="year-rule"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event" style="--dot-color: var(--col-us)">
+      <span class="event-date">Enero 2025</span>
+      <div class="actor-badge badge-us">EEUU</div>
+      <div class="event-title">Trump asume. El tablero cambia.</div>
+      <div class="event-body">El cartismo celebra el nombramiento de Rubio como Secretario de Estado. La relación con Washington, tensa durante Biden, se normaliza en semanas.</div>
+      <a class="source-btn" href="https://www.ultimahora.com/la-vision-sobre-paraguay-de-marco-rubio-el-proximo-secretario-de-estado-de-eeuu" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Última Hora · Nov 2024
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-py)">
+      <span class="event-date">Marzo 2025</span>
+      <div class="actor-badge badge-py">Cartes · Israel</div>
+      <div class="event-title">Cartes viaja a Israel — primer viaje desde 2019</div>
+      <div class="event-body">Participa en una conferencia organizada por el gobierno israelí sobre antisemitismo. Sigue formalmente sancionado por EEUU. Viaja al aliado más cercano del gobierno de Peña. Su última salida de Paraguay había sido en 2019, año en que Brasil decretó su prisión preventiva.</div>
+      <a class="source-btn" href="https://www.abc.com.py/politica/2025/03/24/cartes-sale-de-paraguay-por-primera-vez-desde-2019-y-viaja-a-israel/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        ABC Color · Mar 2025
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-us)">
+      <span class="event-date">Octubre 2025</span>
+      <div class="actor-badge badge-us">EEUU · OFAC</div>
+      <div class="event-title">OFAC levanta las sanciones financieras a Cartes</div>
+      <div class="event-body">Tras más de un año de proceso de revisión. Ante la pregunta de si hubo negociaciones entre EEUU y Paraguay, la Embajada respondió: <strong>"Las circunstancias cambian. Nuestra política exterior debe ser dinámica y evolucionar con ellas."</strong> No fue una negación.</div>
+      <a class="source-btn" href="https://www.abc.com.py/politica/2025/10/06/ofac-de-eeuu-borra-a-horacio-cartes-de-su-lista-de-personas-bloqueadas/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        ABC Color · Oct 2025
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-py)">
+      <span class="event-date">Octubre 2025</span>
+      <div class="actor-badge badge-py">Paraguay</div>
+      <div class="event-title">Paraguay declara al PCC y Comando Vermelho organizaciones terroristas</div>
+      <div class="event-body">La Presidencia alega que atentan contra la soberanía nacional. Paraguay se anticipa en meses a EEUU. <strong>Prepara el terreno jurídico y la narrativa.</strong></div>
+      <a class="source-btn" href="https://www.abc.com.py/internacionales/2026/05/28/estados-unidos-declara-terroristas-globales-al-pcc-y-comando-vermelho/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        ABC Color · May 2026
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-il)">
+      <span class="event-date">Octubre 2025</span>
+      <div class="actor-badge badge-il">EEUU · Israel</div>
+      <div class="event-title">Cumbre Peña-Trump en Sharm el-Sheij (Gaza)</div>
+      <div class="event-body">Primer encuentro cara a cara entre ambos presidentes. La cumbre es sobre Gaza. Trump describe a Paraguay en carta a Peña como <strong>"un aliado al 100%"</strong>.</div>
+      <a class="source-btn" href="https://www.local10.com/espanol/2026/03/10/paraguay-aprueba-un-polemico-acuerdo-que-permitira-presencia-militar-de-estados-unidos/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Local10 / AP · Mar 2026
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-us)">
+      <span class="event-date">Diciembre 2025</span>
+      <div class="actor-badge badge-us">EEUU · Paraguay</div>
+      <div class="event-title">Se firma el acuerdo SOFA (Rubio–Lezcano)</div>
+      <div class="event-body">Firmado en Washington sin pasar por el Congreso paraguayo. Permite despliegue del Pentágono bajo justificación antiterrorista y antidroga. Otorga inmunidad diplomática al personal militar de EEUU. Según analistas, <strong>"la institucionalidad paraguaya no puede intervenir en operaciones provenientes de EEUU"</strong>.</div>
+      <a class="source-btn" href="https://www.telesurtv.net/opinion/paraguay-y-ee-uu-firman-un-inedito-acuerdo-militar-que-permite-el-despliegue-de-tropas-estadounidenses/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        TeleSUR · Dic 2025
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ─── 2026 ─── -->
+  <div class="year-divider">
+    <span class="year-label">2026</span>
+    <div class="year-rule"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event" style="--dot-color: var(--col-us)">
+      <span class="event-date">Enero 2026</span>
+      <div class="actor-badge badge-us">EEUU · Paraguay</div>
+      <div class="event-title">EEUU envía armas y municiones a Paraguay</div>
+      <div class="event-body">Primer lote de materiales militares para "entrenamiento". El SOFA aún no ha sido ratificado por el Congreso paraguayo. La cooperación militar se adelanta a la aprobación legislativa.</div>
+      <a class="source-btn" href="https://www.diariolasamericas.com/america-latina/congreso-paraguay-aprueba-acuerdo-militar-estados-unidos-n5391792" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Diario Las Américas · Mar 2026
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-py)">
+      <span class="event-date">Marzo 2026</span>
+      <div class="actor-badge badge-py">Paraguay · Congreso</div>
+      <div class="event-title">El Congreso ratifica el SOFA (53 a 8)</div>
+      <div class="event-body">Tropas de EEUU tendrán inmunidad penal equivalente a la del personal diplomático en territorio paraguayo. La oposición lo califica como <strong>"cesión de soberanía"</strong>. Ratificado en Senado y Cámara de Diputados en la misma semana.</div>
+      <a class="source-btn" href="https://cnnespanol.cnn.com/2026/03/11/latinoamerica/paraguay-aprueba-militares-eeuu-orix" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        CNN Español · Mar 2026
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-py)">
+      <span class="event-date">Mayo 2026</span>
+      <div class="actor-badge badge-dual">EEUU · Paraguay</div>
+      <div class="event-title">EEUU designa al PCC y Comando Vermelho como terroristas globales</div>
+      <div class="event-body">Marco Rubio confirma la designación como Organizaciones Terroristas Extranjeras. Efectiva el 5 de junio de 2026. Con el SOFA ya vigente, la designación <strong>habilita operaciones antiterroristas de EEUU en suelo paraguayo sin intervención institucional local.</strong> La arquitectura está completa.</div>
+      <a class="source-btn" href="https://www.abc.com.py/internacionales/2026/05/29/con-tentaculos-en-paraguay-comando-vermelho-y-pcc-fueron-designados-por-eeuu-como-terroristas-origen-y-implicancias/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        ABC Color · May 2026
+      </a>
+    </div>
+
+  </div>
+<!-- EL MISMO LIBRETO -->
+  <div class="year-divider" style="margin-top: 3rem;">
+    <span class="year-label">El mismo libreto</span>
+    <div class="year-rule"></div>
+  </div>
+
+  <p style="font-style: italic; color: var(--gray); font-size: 0.875rem; margin: 0.8rem 0 1.5rem; line-height: 1.65;">Cuatro casos donde EEUU aplicó la misma secuencia: acusación → presión → normalización → marco jurídico → activación. Paraguay no es el primero.</p>
+
+  <div class="timeline">
+
+    <div class="event key-event" style="--dot-color: var(--col-neutral)">
+      <span class="event-date">1988–1989 · Panamá</span>
+      <div class="actor-badge badge-dual">Modelo original — invertido</div>
+      <div class="event-title">Operación Causa Justa: sanciones → invasión</div>
+      <div class="event-body">Noriega, ex activo de la CIA, fue acusado de narcotráfico. Sanciones económicas devastaron el país un año antes de la invasión. <strong>24.000 soldados, gobierno aliado instalado.</strong> Lo que diferencia a Paraguay: aquí el aliado coopera voluntariamente. La arquitectura se construye desde adentro y la fase de invasión se vuelve innecesaria.</div>
+      <a class="source-btn" href="https://www.mdzol.com/mundo/que-paso-panama-la-invasion-eeuu-y-la-captura-noriega-n1426719" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        MDZ Online · Ene 2026
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-neutral)">
+      <span class="event-date">2000–2009 · Colombia</span>
+      <div class="actor-badge badge-dual">Plan Colombia — el SOFA que la Corte tumbó</div>
+      <div class="event-title">7 bases militares, USD 5.500 M, inmunidad rechazada</div>
+      <div class="event-body">Plan Colombia transfirió 5.500 millones de dólares bajo justificativo antinarcóticos. En 2009, se firmó un acuerdo para operar desde 7 bases con inmunidad diplomática para el personal de EEUU. <strong>La Corte Constitucional colombiana lo tumbó.</strong> En Paraguay, el Congreso lo ratificó 53 a 8. El mismo texto, distinto resultado institucional.</div>
+      <a class="source-btn" href="https://es.wikipedia.org/wiki/Acuerdo_militar_entre_Colombia_y_Estados_Unidos_de_2009" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Wikipedia · Acuerdo militar Colombia–EEUU 2009
+      </a>
+    </div>
+
+    <div class="event key-event" style="--dot-color: var(--col-neutral)">
+      <span class="event-date">1999–2009 / 2024 · Ecuador</span>
+      <div class="actor-badge badge-dual">El ciclo completo — expulsión y retorno</div>
+      <div class="event-title">Manta: expulsada en 2009, reactivada en 2025</div>
+      <div class="event-body">Correa expulsó la base de Manta y prohibió bases extranjeras en la Constitución de 2008. Noboa (2024) firmó un nuevo acuerdo con la misma estructura: <strong>inmunidad diplomática para militares de EEUU, justificativo antiterrorista.</strong> El referéndum de noviembre 2025 rechazó las bases — y el gobierno las instaló igual. Paraguay siguió el mismo libreto sin necesitar la fase de resistencia.</div>
+      <a class="source-btn" href="https://www.infobae.com/estados-unidos/2025/12/17/estados-unidos-desplego-personal-militar-en-una-base-estrategica-de-la-costa-de-ecuador-para-combatir-el-narcotrafico/" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Infobae · Dic 2025
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-neutral)">
+      <span class="event-date">2009 · Honduras</span>
+      <div class="actor-badge badge-dual">El año del reordenamiento regional</div>
+      <div class="event-title">Golpe a Zelaya — el mismo año de Manta y el SOFA colombiano</div>
+      <div class="event-body">En 2009, mientras Ecuador expulsaba a EEUU de Manta y Colombia firmaba su SOFA rechazado, Zelaya era derrocado en Honduras. Tres eventos en el mismo año, en países adyacentes. La reconfiguración de la presencia militar en el Cono Sur no fue espontánea: respondió a la pérdida de bases y a la necesidad de sustituirlas.</div>
+      <a class="source-btn" href="https://es.wikipedia.org/wiki/Intervenci%C3%B3n_estadounidense_en_golpes_de_Estado_en_Am%C3%A9rica_Latina" target="_blank">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1h4v4M11 1L5 7M4 3H2a1 1 0 001 1h6a1 1 0 001-1V8"/></svg>
+        Wikipedia · Intervención EEUU en golpes de Estado
+      </a>
+    </div>
+
+    <div class="event" style="--dot-color: var(--col-neutral)">
+      <span class="event-date">Patrón abstracto</span>
+      <div class="actor-badge badge-dual">Los 6 pasos</div>
+      <div class="event-title">La secuencia que se repite</div>
+      <div class="event-body"><strong>1. Acusación</strong> — narcotráfico, corrupción, terrorismo. <strong>2. Presión</strong> — sanciones, aislamiento, retiro de embajadores. <strong>3. Negociación implícita</strong> — el aliado demuestra "cambios de comportamiento". <strong>4. Normalización</strong> — levantamiento de sanciones, visitas de alto nivel. <strong>5. Marco jurídico</strong> — SOFA, inmunidad diplomática para militares. <strong>6. Activación narrativa</strong> — designación de grupos locales como terroristas. En Paraguay los 6 pasos están completados. En Colombia el paso 5 fue bloqueado por la Corte. En Ecuador el paso 4 fue rechazado en referéndum pero ejecutado igual.</div>
+    </div>
+
+  </div>
+
+  <!-- NOTA DE CIERRE -->
+  <div class="footer-note">
+    <p>Lo que emerge no es una conspiración puntual sino una <em>arquitectura de intercambios</em> entre tres actores con intereses convergentes: Cartes necesitaba salir de la lista negra. EEUU necesitaba un aliado incondicional en el Cono Sur con base legal para operar militarmente. Israel necesitaba gestos de legitimación internacional en plena presión por Gaza.</p>
+    <p>Con el SOFA ratificado y el PCC/CV designados terroristas desde el 5 de junio, EEUU tiene tropas con inmunidad diplomática en Paraguay y justificación legal antiterrorista para operar, sin que ninguna institución local pueda intervenir. La infraestructura para una intervención está completa.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    Operación Espejo · Análisis geopolítico · Paraguay 2018–2026
+  </div>
+</footer>
+
+</body>
+</html>
